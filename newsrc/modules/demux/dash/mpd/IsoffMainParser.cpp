@@ -46,6 +46,23 @@
 #include <vlc_stream.h>
 #include <cstdio>
 #include <limits>
+#include <fstream>
+#include <iostream>
+#include <string>
+
+namespace
+{
+    void writeToLog(const std::string& text)
+    {
+        std::ofstream logfile ("I:/log.txt", std::ofstream::out | std::ofstream::app);
+        if (logfile.is_open())
+        {
+            logfile << text << std::endl;
+            logfile.flush();
+            logfile.close();
+        }
+    }
+}
 
 using namespace dash::mpd;
 using namespace adaptive::xml;
@@ -58,6 +75,7 @@ IsoffMainParser::IsoffMainParser    (Node *root_, vlc_object_t *p_object_,
     p_stream = stream;
     p_object = p_object_;
     playlisturl = streambaseurl_;
+    writeToLog("IsoffMainParser::IsoffMainParser contructor");
 }
 
 IsoffMainParser::~IsoffMainParser   ()
@@ -93,6 +111,7 @@ void IsoffMainParser::parseMPDBaseUrl(MPD *mpd, Node *root)
 
 MPD * IsoffMainParser::parse()
 {
+    writeToLog("IsoffMainParser::parse()");
     MPD *mpd = new (std::nothrow) MPD(p_object, getProfile());
     if(mpd)
     {
@@ -158,6 +177,7 @@ void    IsoffMainParser::parseMPDAttributes   (MPD *mpd, xml::Node *node)
 
 void IsoffMainParser::parsePeriods(MPD *mpd, Node *root)
 {
+    writeToLog("IsoffMainParser::parsePeriods(MPD *mpd, Node *root)");
     std::vector<Node *> periods = DOMHelper::getElementByTagName(root, "Period", getDASHNamespace(), false);
     std::vector<Node *>::const_iterator it;
     uint64_t nextid = 0;
@@ -287,6 +307,7 @@ size_t IsoffMainParser::parseSegmentInformation(MPD *mpd, Node *node,
 
 void    IsoffMainParser::parseAdaptationSets  (MPD *mpd, Node *periodNode, BasePeriod *period)
 {
+    writeToLog("IsoffMainParser::parseAdaptationSets  (MPD *mpd, Node *periodNode, BasePeriod *period)");
     std::vector<Node *> adaptationSets = DOMHelper::getElementByTagName(periodNode, "AdaptationSet", getDASHNamespace(), false);
     std::vector<Node *>::const_iterator it;
     uint64_t nextid = 0;
@@ -392,6 +413,7 @@ void IsoffMainParser::parseCommonAttributesElements(Node *node,
 
 void    IsoffMainParser::parseRepresentations (MPD *mpd, Node *adaptationSetNode, AdaptationSet *adaptationSet, const encryption::CommonEncryption::Method encryptionMethod, const std::string &uri)
 {
+    writeToLog("IsoffMainParser::parseRepresentations (MPD *mpd, Node *adaptationSetNode, AdaptationSet *adaptationSet, const encryption::CommonEncryption::Method encryptionMethod, const std::string &uri)");
     std::vector<Node *> representations = DOMHelper::getElementByTagName(adaptationSetNode, "Representation", getDASHNamespace(), false);
     uint64_t nextid = 0;
 
