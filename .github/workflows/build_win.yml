@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v7
             
       - name: Download VLC source code
-        run: git clone --depth 1 --revision 978212a42d569a8d13fd83eae205e1bff4c7096d https://github.com/videolan/vlc
+        run: git clone --depth 1 --revision 88e51950bf0e8b85f7fb69654d3fd30832def905 https://github.com/videolan/vlc
 
       - name: Download and add Bento4 source code to VLC
         run: |
