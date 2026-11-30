@@ -108,7 +108,7 @@ void Keyring::addKeys(const std::string &decryptionKeys)
     if(decryptionKeys.empty())
         return;
 
-    const std::vector<std::string> keyPairs = splitString(keys, ";");
+    const std::vector<std::string> keyPairs = splitString(decryptionKeys, ";");
     for(std::string keyPair : keyPairs)
     {
         const std::vector<std::string> keyComponents = splitString(keyPair, ":");
