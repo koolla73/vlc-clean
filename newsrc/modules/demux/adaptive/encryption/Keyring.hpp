@@ -42,7 +42,7 @@ namespace adaptive
                 Keyring(vlc_object_t *);
                 ~Keyring();
                 KeyringKey getKey(SharedResources *, const std::string &);
-                void addKeys(const std::string &);
+                void addKeys(std::string decryptionKeys);
 
             private:
                 static const int MAX_KEYS = 50;
