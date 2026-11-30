@@ -33,6 +33,7 @@
 #include <vlc_demux.h>
 
 #include "SharedResources.hpp"
+#include "encryption/Keyring.hpp"
 #include "logic/BufferingLogic.hpp"
 #include "xml/DOMParser.h"
 
