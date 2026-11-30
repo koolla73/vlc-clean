@@ -103,7 +103,7 @@ KeyringKey Keyring::getKey(SharedResources *resources, const std::string &uri)
     return key;
 }
 
-void Keyring::addKeys(const std::string &decryptionKeys)
+void Keyring::addKeys(std::string decryptionKeys)
 {
     if(decryptionKeys.empty())
         return;
