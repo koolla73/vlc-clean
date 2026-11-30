@@ -153,7 +153,8 @@ vlc_module_end ()
  * Local prototypes
  *****************************************************************************/
 static PlaylistManager * HandleDash(demux_t *, DOMParser &,
-                                    const std::string &, AbstractAdaptationLogic::LogicType);
+                                    const std::string &, AbstractAdaptationLogic::LogicType,
+                                    const std::string &);
 static PlaylistManager * HandleSmooth(demux_t *, DOMParser &,
                                       const std::string &, AbstractAdaptationLogic::LogicType);
 static PlaylistManager * HandleHLS(demux_t *,
