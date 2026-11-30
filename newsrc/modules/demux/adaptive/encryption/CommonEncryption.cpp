@@ -124,6 +124,10 @@ bool CommonEncryptionSession::start(SharedResources *res, const CommonEncryption
                 const std::string keyString = oss.str();
                 key = std::vector<unsigned char>(keyString.cbegin(), keyString.cend());
             }
+            else if(!keyID.empty())
+                key = res->getKeyring()->getKey(res, keyID);
+            else
+                return false;
             if(key.size() != 32)
                 return false;
         }
