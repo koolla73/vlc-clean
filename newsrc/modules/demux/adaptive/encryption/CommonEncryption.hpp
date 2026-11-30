@@ -53,7 +53,7 @@ namespace adaptive
                 CommonEncryptionSession();
                 ~CommonEncryptionSession();
 
-                bool start(SharedResources *, const CommonEncryption &);
+                bool start(SharedResources *res, const CommonEncryption &enc, const std::string &keyID = "");
                 void close();
                 size_t decrypt(void *, size_t, bool);
                 void decryptCtr(void *inputdata, const size_t inputbytes, const std::string &keyID, void *originaldata, const size_t originalbytes);
