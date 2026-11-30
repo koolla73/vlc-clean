@@ -77,7 +77,7 @@ CommonEncryptionSession::~CommonEncryptionSession()
     close();
 }
 
-bool CommonEncryptionSession::start(SharedResources *res, const CommonEncryption &enc)
+bool CommonEncryptionSession::start(SharedResources *res, const CommonEncryption &enc, const std::string &keyID)
 {
     if(ctx)
         close();
