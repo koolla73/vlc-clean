@@ -128,6 +128,7 @@ bool CommonEncryptionSession::start(SharedResources *res, const CommonEncryption
                 key = res->getKeyring()->getKey(res, keyID);
             else
                 return false;
+            
             if(key.size() != 32)
                 return false;
         }
