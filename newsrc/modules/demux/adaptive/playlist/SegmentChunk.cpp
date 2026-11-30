@@ -98,6 +98,11 @@ void SegmentChunk::setStreamFormat(const StreamFormat &f)
     format = f;
 }
 
+adaptive::http::ChunkType SegmentChunk::getChunkType() const
+{
+    return source->getChunkType();
+}
+
 void SegmentChunk::setEncryptionSession(CommonEncryptionSession *s)
 {
     delete encryptionSession;
