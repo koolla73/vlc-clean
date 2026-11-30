@@ -59,7 +59,7 @@ ISegment::~ISegment()
 {
 }
 
-bool ISegment::prepareChunk(SharedResources *res, SegmentChunk *chunk, BaseRepresentation *rep, const ChunkType chunkType)
+bool ISegment::prepareChunk(SharedResources *res, SegmentChunk *chunk, BaseRepresentation *rep)
 {
     CommonEncryption enc = encryption;
     enc.mergeWith(rep->intheritEncryption());
@@ -67,7 +67,7 @@ bool ISegment::prepareChunk(SharedResources *res, SegmentChunk *chunk, BaseRepre
     if(enc.method != CommonEncryption::Method::None)
     {
         CommonEncryptionSession *encryptionSession = new CommonEncryptionSession();
-        if(enc.method == CommonEncryption::Method::AES_Ctr && chunkType != ChunkType::Init)
+        if(enc.method == CommonEncryption::Method::AES_Ctr && chunk->getChunkType() != ChunkType::Init)
         {
             if(!encryptionSession->start(res, enc, rep->getKeyID()))
             {
@@ -113,7 +113,7 @@ SegmentChunk* ISegment::toChunk(SharedResources *res, size_t index, BaseRepresen
             chunk->sequence = index;
             chunk->discontinuity = discontinuity;
             chunk->discontinuitySequenceNumber = getDiscontinuitySequenceNumber();
-            if(!prepareChunk(res, chunk, rep, chunkType))
+            if(!prepareChunk(res, chunk, rep))
             {
                 delete chunk;
                 return nullptr;
