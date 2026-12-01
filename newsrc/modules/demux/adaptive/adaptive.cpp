@@ -159,7 +159,8 @@ static PlaylistManager * HandleDash(demux_t *, DOMParser &,
 static PlaylistManager * HandleSmooth(demux_t *, DOMParser &,
                                       const std::string &, AbstractAdaptationLogic::LogicType);
 static PlaylistManager * HandleHLS(demux_t *,
-                                   const std::string &, AbstractAdaptationLogic::LogicType);
+                                   const std::string &, AbstractAdaptationLogic::LogicType,
+                                   const std::string &);
 
 /*****************************************************************************
  * Open:
@@ -217,7 +218,7 @@ static int Open(vlc_object_t *p_obj)
 
     if(!dashmime && !smoothmime && HLSManager::isHTTPLiveStreaming(p_demux->s))
     {
-        p_manager = HandleHLS(p_demux, playlisturl, logic);
+        p_manager = HandleHLS(p_demux, playlisturl, logic, decryptionKeys);
     }
     else
     {
@@ -313,7 +314,6 @@ static PlaylistManager * HandleDash(demux_t *p_demux, DOMParser &xmlParser,
 
     SharedResources *resources =
             SharedResources::createDefault(VLC_OBJECT(p_demux), playlisturl);
-    resources->getKeyring()->addKeys(decryptionKeys);
     DASHStreamFactory *factory = new (std::nothrow) DASHStreamFactory;
     DASHManager *manager = nullptr;
     if(!resources || !factory ||
@@ -324,6 +324,7 @@ static PlaylistManager * HandleDash(demux_t *p_demux, DOMParser &xmlParser,
         delete factory;
         delete p_playlist;
     }
+    resources->getKeyring()->addKeys(decryptionKeys);
     return manager;
 }
 
@@ -362,13 +363,15 @@ static PlaylistManager * HandleSmooth(demux_t *p_demux, DOMParser &xmlParser,
 
 static PlaylistManager * HandleHLS(demux_t *p_demux,
                                    const std::string & playlisturl,
-                                   AbstractAdaptationLogic::LogicType logic)
+                                   AbstractAdaptationLogic::LogicType logic,
+                                   const std::string & decryptionKeys)
 {
     SharedResources *resources =
             SharedResources::createDefault(VLC_OBJECT(p_demux), playlisturl);
     if(!resources)
         return nullptr;
 
+    resources->getKeyring()->addKeys(decryptionKeys);
     M3U8Parser parser(resources);
     M3U8 *p_playlist = parser.parse(VLC_OBJECT(p_demux),p_demux->s, playlisturl);
     if(!p_playlist)
